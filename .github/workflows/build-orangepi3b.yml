@@ -1,19 +1,25 @@
-name: Build Armbian for OrangePi 3B
+name: Build Armbian for OrangePi 3B (Kiosk)
 
 on:
-  workflow_dispatch:   # запуск вручную из вкладки Actions
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  build-armbian:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Run Armbian build action
-        uses: armbian/build@main      # можно зафиксировать версию, например @v24.2.1
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Build Armbian
+        uses: armbian/build@main
         with:
-          armbian_token:        "${{ secrets.GITHUB_TOKEN }}"  # стандартный токен
-          armbian_target:       "build"                        # build=image, kernel=kernel
-          armbian_release:      "bookworm"                     # Debian 12
-          armbian_board:        "orangepi3b"                   # целевая плата
-          armbian_kernel_branch: "edge"                        # ядро 6.6+ (рекомендуется для OPi3B)
-          armbian_ui:           "xfce"                         # десктоп XFCE
+          armbian_token:        "${{ secrets.GITHUB_TOKEN }}"
+          armbian_target:       "build"
+          armbian_release:      "bookworm"
+          armbian_board:        "orangepi3b"
+          armbian_kernel_branch: "edge"
+          armbian_ui:           "xfce"
